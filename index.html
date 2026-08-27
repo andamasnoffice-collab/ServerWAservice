@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AUTOMAN UNS - Sistem Terintegrasi Monitoring Perawatan Armada & Bot WA Apps Script 24/7</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SheetJS (XLSX) for Excel Export & Import -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        [v-cloak] { display: none !important; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-sky-500 selection:text-white antialiased">
+
+    <div id="app" class="flex-1 flex flex-col min-h-screen" v-cloak>
+
+        <!-- TOP HEADER NAVBAR -->
+        <header class="sticky top-0 z-40 bg-slate-900/95 border-b border-slate-800 px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 shadow-lg no-print">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-slate-900 border border-slate-800 p-1 flex items-center justify-center shadow-md group hover:scale-105 transition-transform duration-300">
+                    <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="automanBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#0284c7"/>
+                            </linearGradient>
+                            <linearGradient id="automanOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fb923c"/>
+                                <stop offset="100%" stop-color="#ea580c"/>
+                            </linearGradient>
+                            <linearGradient id="automanDarkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#0f172a"/>
+                                <stop offset="100%" stop-color="#020617"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M60 14 L95 28 C95 72 60 98 60 106 C60 98 25 72 25 28 Z" fill="url(#automanDarkGrad)" stroke="url(#automanBlueGrad)" stroke-width="5" stroke-linejoin="round"/>
+                        <path d="M60 21 L89 33 C89 67 60 90 60 96 C60 90 31 67 31 33 Z" stroke="url(#automanOrangeGrad)" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M60 5 L73 13 C73 25 60 32 60 35 C60 32 47 25 47 13 Z" fill="url(#automanBlueGrad)" stroke="#ffffff" stroke-width="1.5"/>
+                        <path d="M54 17 L58 21 L66 13" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M78 48 A 15 15 0 1 0 78 78 A 15 15 0 1 0 78 48 Z" stroke="url(#automanOrangeGrad)" stroke-width="3" fill="none" stroke-dasharray="5 3"/>
+                        <path d="M22 60 Q28 55 38 49 Q50 42 65 42 Q78 42 88 48 Q96 53 98 58 Q100 61 94 63 Q88 64 84 64 L25 64 Q20 64 22 60 Z" fill="url(#automanBlueGrad)"/>
+                        <path d="M42 50 Q52 44 64 44 Q74 44 81 48 C72 49 56 49 42 50 Z" fill="#020617" opacity="0.85"/>
+                        <circle cx="38" cy="64" r="7.5" fill="#0f172a" stroke="url(#automanBlueGrad)" stroke-width="2.5"/>
+                        <circle cx="38" cy="64" r="2.5" fill="#ffffff"/>
+                        <circle cx="78" cy="64" r="7.5" fill="#0f172a" stroke="url(#automanBlueGrad)" stroke-width="2.5"/>
+                        <circle cx="78" cy="64" r="2.5" fill="#ffffff"/>
+                        <path d="M16 68 C16 62 22 60 26 64 L78 64 C82 60 88 62 88 68 C88 74 82 76 78 72 L26 72 C22 76 16 74 16 68 Z" fill="url(#automanBlueGrad)" stroke="#ffffff" stroke-width="1.5"/>
+                        <circle cx="21" cy="68" r="3" fill="#0f172a"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-sm sm:text-base lg:text-lg tracking-tight text-white flex items-center gap-1.5 sm:gap-2">
+                        <span><span class="text-sky-400 font-black">AUTOMAN</span> UNS</span>
+                        <span class="text-[9px] sm:text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800 px-1.5 sm:px-2 py-0.5 rounded-full font-mono uppercase tracking-wider font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-clock-rotate-left"></i> WA Bot 24/7
+                        </span>
+                    </h1>
+                    <p class="text-[10px] sm:text-[11px] text-slate-400 hidden sm:block">Sistem Monitoring Perawatan Armada & Bot WhatsApp Otomatis Pengemudi</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 lg:gap-3 flex-wrap">
+                <!-- Cloud Status Button -->
+                <button @click="openCloudSetupModal" :class="cloudStatus === 'connected' ? 'bg-emerald-950/80 border-emerald-800 text-emerald-400' : (cloudStatus === 'loading' ? 'bg-amber-950/80 border-amber-800 text-amber-400' : 'bg-rose-950/80 border-rose-800 text-rose-400')" class="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl border text-[11px] sm:text-xs font-semibold flex items-center gap-1 sm:gap-1.5 transition">
+                    <i :class="cloudStatus === 'connected' ? 'fa-solid fa-cloud-arrow-up text-emerald-400' : (cloudStatus === 'loading' ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-triangle-exclamation')"></i>
+                    <span class="inline">{{ cloudStatus === 'connected' ? 'Cloud Active' : (cloudStatus === 'loading' ? 'Sync...' : 'Offline') }}</span>
+                </button>
+
+                <!-- Due WA Alerts Indicator Badge Button -->
+                <button @click="currentTab = 'wa-alerts'" class="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-800 text-emerald-300 rounded-xl text-[11px] sm:text-xs font-bold transition flex items-center gap-1.5 shadow">
+                    <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                    <span class="hidden sm:inline">Peringatan Driver</span>
+                    <span class="bg-rose-600 text-white px-1.5 py-0.2 rounded-full font-mono text-[10px] font-bold animate-pulse">{{ dueVehiclesList.length }}</span>
+                </button>
+
+                <!-- Admin Action Buttons -->
+                <div v-if="isAdmin" class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                    <button @click="activeNotifModal = true" :class="(waBotToken || geminiApiKey) ? 'bg-emerald-950/80 border-emerald-800 text-emerald-400' : 'bg-slate-800 border-slate-700 text-slate-400'" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition shadow" title="Pengaturan Bot WA API & Gemini AI">
+                        <i class="fa-solid fa-robot text-emerald-400"></i>
+                        <span>Config Bot & AI</span>
+                    </button>
+
+                    <button @click="activeAppsScriptModal = true" class="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-sky-950/90 hover:bg-sky-900 border border-sky-800 text-sky-300 rounded-xl text-[11px] sm:text-xs font-bold transition flex items-center gap-1 shadow">
+                        <i class="fa-solid fa-code text-amber-400"></i>
+                        <span class="hidden sm:inline">Setup Bot 24/7 (Apps Script)</span>
+                    </button>
+
+                    <button @click="openMasterDataModal" class="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-800 text-indigo-300 rounded-xl text-[11px] sm:text-xs font-bold transition flex items-center gap-1 shadow">
+                        <i class="fa-solid fa-database"></i>
+                        <span class="hidden sm:inline">Master Data</span>
+                    </button>
+
+                    <button @click="logoutAdmin" class="px-2.5 sm:px-3 py-1 sm:py-1.5 bg-rose-950/80 hover:bg-rose-900 border border-rose-800 text-rose-300 rounded-xl text-[11px] sm:text-xs font-bold transition flex items-center gap-1">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
+                </div>
+
+                <button v-else @click="activeAdminModal = true" class="px-2.5 sm:px-3.5 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-[11px] sm:text-xs font-bold transition shadow-md flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Login Admin</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- NAVIGATION TABS BAR -->
+        <nav class="bg-slate-900/80 border-b border-slate-800 px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none no-print">
+            <button @click="currentTab = 'dashboard'" :class="currentTab === 'dashboard' ? 'bg-sky-600 text-white font-bold shadow-md' : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard Armada</span>
+            </button>
+
+            <!-- INTEGRATED WA ALERT ENGINE TAB -->
+            <button @click="currentTab = 'wa-alerts'" :class="currentTab === 'wa-alerts' ? 'bg-emerald-600 text-white font-bold shadow-md' : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap relative">
+                <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                <span>Pusat WA Sopir</span>
+                <span v-if="dueVehiclesList.length > 0" class="bg-rose-500 text-white text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold ml-1">{{ dueVehiclesList.length }}</span>
+            </button>
+
+            <!-- WA BOT API CONFIG & LOGS TAB -->
+            <button v-if="isAdmin" @click="currentTab = 'wa-bot'" :class="currentTab === 'wa-bot' ? 'bg-emerald-600 text-white font-bold shadow-md' : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-robot text-emerald-400"></i>
+                <span>Bot API WA & Log Audit</span>
+            </button>
+
+            <!-- GOOGLE APPS SCRIPT 24/7 SETUP TAB -->
+            <button v-if="isAdmin" @click="currentTab = 'apps-script'" :class="currentTab === 'apps-script' ? 'bg-amber-600 text-white font-bold shadow-md' : 'text-slate-400 hover:bg-slate-800/60 hover:text-slate-200'" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs transition flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-clock-rotate-left text-amber-300"></i>
+                <span>Bot 24/7 (Google Apps Script)</span>
+            </button>
+        </nav>
+
+        <main class="flex-1 p-3 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-4 sm:space-y-6">
+
+            <!-- DASHBOARD SECTION -->
+            <section v-if="currentTab === 'dashboard'" class="space-y-4 sm:space-y-6">
+                <!-- STATS METRICS CARDS -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
+                    <div class="bg-slate-900 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-800 flex items-center gap-2.5 sm:gap-3">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center font-bold text-base sm:text-lg border border-sky-500/20 shrink-0">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate">Total Armada</p>
+                            <p class="text-base sm:text-lg font-black text-white font-mono">{{ visibleVehicles.length }} <span class="text-[10px] sm:text-xs text-slate-500 font-sans font-normal">Unit</span></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-800 flex items-center gap-2.5 sm:gap-3">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-base sm:text-lg border border-emerald-500/20 shrink-0">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate">Kondisi Prima</p>
+                            <p class="text-base sm:text-lg font-black text-emerald-400 font-mono">{{ routineVehiclesCount }} <span class="text-[10px] sm:text-xs text-slate-500 font-sans font-normal">Unit</span></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-800 flex items-center gap-2.5 sm:gap-3">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold text-base sm:text-lg border border-amber-500/20 shrink-0">
+                            <i class="fa-solid fa-clock font-normal"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate">Segera Servis</p>
+                            <p class="text-base sm:text-lg font-black text-amber-400 font-mono">{{ urgentVehiclesCount }} <span class="text-[10px] sm:text-xs text-slate-500 font-sans font-normal">Unit</span></p>
+                        </div>
+                    </div>
+
+                    <!-- ODOMETER MENDEKATI HABIS STAT CARD -->
+                    <div class="bg-slate-900 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-amber-800/60 flex items-center gap-2.5 sm:gap-3 bg-gradient-to-br from-slate-900 to-amber-950/30">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-base sm:text-lg border border-amber-500/40 shrink-0">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-[11px] text-amber-300 font-medium truncate">Odometer &lt; 1.500 KM</p>
+                            <p class="text-base sm:text-lg font-black text-amber-400 font-mono">{{ kmWarningCount }} <span class="text-[10px] sm:text-xs text-amber-500/80 font-sans font-normal">Unit</span></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-800 flex items-center gap-2.5 sm:gap-3">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center font-bold text-base sm:text-lg border border-rose-500/20 shrink-0">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate">Jatuh Tempo</p>
+                            <p class="text-base sm:text-lg font-black text-rose-400 font-mono">{{ expiredVehiclesCount }} <span class="text-[10px] sm:text-xs text-slate-500 font-sans font-normal">Unit</span></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-800 flex items-center gap-2.5 sm:gap-3">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-950/80 border border-emerald-800 text-emerald-400 flex items-center justify-center font-bold text-base sm:text-lg shrink-0">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate">Notif Bot Terkirim</p>
+                            <p class="text-base sm:text-lg font-black text-emerald-400 font-mono">{{ waHistoryLogs.length }} <span class="text-[10px] sm:text-xs text-slate-500 font-sans font-normal">Pesan</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INTEGRATED WA BANNER FOR AUTOMATED DRIVER NOTIFICATION -->
+                <div class="bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-900 border border-emerald-800/80 rounded-2xl p-4 sm:p-6 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="space-y-1.5 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 text-[11px] px-3 py-0.5 rounded-full border border-emerald-500/30 font-bold">
+                            <i class="fa-solid fa-robot text-emerald-400"></i> Bot API WhatsApp Otomasi Pengemudi UNS
+                        </div>
+                        <h2 class="text-base sm:text-xl font-bold">Kirim Peringatan Servis & Odometer Otomatis Langsung ke Pengemudi</h2>
+                        <p class="text-slate-300 text-xs leading-relaxed">
+                            Sistem mendeteksi jadwal servis kurang dari 30 hari, 15 hari, <strong>sisa Odometer &lt; 1.500 KM</strong>, pengajuan servis baru, serta status servis selesai secara real-time.
+                        </p>
+                        <!-- Auto Notification Status Badges -->
+                        <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-mono">
+                            <span class="bg-amber-950/80 text-amber-300 border border-amber-800 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                <i class="fa-solid fa-clock"></i> Auto H-30 Hari: {{ enableAuto30DaysNotif ? 'AKTIF' : 'OFF' }}
+                            </span>
+                            <span class="bg-rose-950/80 text-rose-300 border border-rose-800 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Auto H-15 Hari: {{ enableAuto15DaysNotif ? 'AKTIF' : 'OFF' }}
+                            </span>
+                            <span class="bg-amber-950/90 text-amber-400 border border-amber-700 px-2 py-0.5 rounded-md flex items-center gap-1 font-bold">
+                                <i class="fa-solid fa-gauge-high"></i> Auto KM &lt; 1.500: {{ enableAutoKmNotif ? 'AKTIF' : 'OFF' }}
+                            </span>
+                            <span class="bg-sky-950/80 text-sky-300 border border-sky-800 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                <i class="fa-solid fa-paper-plane"></i> Auto Diajukan: {{ enableAutoSubmittedNotif ? 'AKTIF' : 'OFF' }}
+                            </span>
+                            <span class="bg-emerald-950/80 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded-md flex items-center gap-1">
+                                <i class="fa-solid fa-circle-check"></i> Auto Selesai: {{ enableAutoCompletedNotif ? 'AKTIF' : 'OFF' }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto shrink-0">
+                        <button @click="checkAndDispatchAutoScheduleWAAlerts(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 whitespace-nowrap text-xs">
+                            <i class="fa-solid fa-paper-plane text-base"></i>
+                            <span>Cek & Kirim Peringatan Otomatis (H-30 / H-15 / KM)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-800 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+                    <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                        <div class="relative w-full">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                            <input type="text" v-model="searchQuery" placeholder="Cari Plat, Tipe, Sopir..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                        </div>
+
+                        <select v-model="categoryFilter" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-sky-500">
+                            <option value="ALL">Semua Kategori</option>
+                            <option value="Pimpinan">Pimpinan</option>
+                            <option value="Operasional">Operasional</option>
+                            <option value="Fakultas">Fakultas</option>
+                            <option value="Unit">Unit</option>
+                        </select>
+
+                        <select v-model="statusFilter" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-sky-500">
+                            <option value="ALL">Semua Status</option>
+                            <option value="JATUH_TEMPO">🔴 JATUH TEMPO</option>
+                            <option value="SEGERA">🟡 SEGERA SERVIS (H-30 Hari)</option>
+                            <option value="KM_WARNING">🟡 ODOMETER MENDEKATI HABIS (&lt; 1.500 KM)</option>
+                            <option value="IN_SERVICE">🔵 SEDANG SERVIS / PENGAJUAN</option>
+                            <option value="AMAN">🟢 AMAN</option>
+                        </select>
+
+                        <select v-model="vehicleSortOption" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-sky-500 font-semibold">
+                            <option value="URGENT_FIRST">⏳ Servis Terdekat → Terlama</option>
+                            <option value="URGENT_LAST">🟢 Servis Terlama → Terdekat</option>
+                            <option value="PLATE_ASC">🔤 Plat Nomor (A-Z)</option>
+                            <option value="KM_DESC">🚘 Odometer Terbanyak</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap justify-stretch sm:justify-end">
+                        <button @click="openUpdateKmModal(null)" class="flex-1 sm:flex-none px-3 py-2 bg-indigo-950 hover:bg-indigo-900 border border-indigo-800 text-indigo-300 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow" title="Update Odometer Terkini Armada">
+                            <i class="fa-solid fa-gauge-high text-indigo-400"></i>
+                            <span>Update KM</span>
+                        </button>
+
+                        <button @click="openInServiceModal(null)" class="flex-1 sm:flex-none px-3.5 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Ajukan Servis</span>
+                        </button>
+
+                        <button v-if="isAdmin" @click="openAddVehicleModal" class="w-full sm:w-auto px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Tambah Armada</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VEHICLES GRID DISPLAY -->
+                <div v-if="filteredVehicles.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+                    <div v-for="car in filteredVehicles" :key="car.id" @click="openVehicleDrawer(car)" class="bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition rounded-xl sm:rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 relative overflow-hidden group cursor-pointer shadow-md">
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="space-y-1 min-w-0">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="inline-block px-2.5 py-0.5 sm:py-1 bg-slate-950 border border-slate-800 rounded-lg text-sky-400 font-mono font-bold text-xs sm:text-sm tracking-wider uppercase">
+                                            {{ car.plate }}
+                                        </span>
+                                    </div>
+                                    <h3 class="font-extrabold text-sm sm:text-base text-white group-hover:text-sky-400 transition leading-snug truncate">{{ car.model }}</h3>
+                                    <p class="text-[11px] sm:text-xs text-slate-400 flex items-center gap-1.5 pt-0.5 truncate">
+                                        <span class="px-1.5 py-0.5 bg-slate-950 border border-slate-800 text-sky-400 rounded text-[10px] font-bold shrink-0">{{ car.category || 'Operasional' }}</span>
+                                        <span class="truncate"><i class="fa-solid fa-user-gear text-slate-500 mr-1"></i>{{ car.driver || 'Sopir UNS' }}</span>
+                                    </p>
+                                </div>
+
+                                <div class="flex flex-col items-end gap-1 shrink-0">
+                                    <span v-if="car.isUnderService" class="px-2 py-0.5 sm:py-1 bg-sky-950 text-sky-400 border border-sky-800 rounded-full text-[9px] sm:text-[10px] font-extrabold flex items-center gap-1">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                        <span>PENGAJUAN</span>
+                                    </span>
+                                    <span v-else-if="car._routineStatus.type === 'danger'" class="px-2 py-0.5 sm:py-1 bg-rose-950 text-rose-400 border border-rose-800 rounded-full text-[9px] sm:text-[10px] font-extrabold flex items-center gap-1 animate-pulse">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        <span>JATUH TEMPO</span>
+                                    </span>
+                                    <!-- ODOMETER MENDEKATI HABIS ALERT BADGE -->
+                                    <span v-else-if="car._isKmWarning" class="px-2 py-0.5 sm:py-1 bg-amber-950 text-amber-300 border border-amber-600 rounded-full text-[9px] sm:text-[10px] font-extrabold flex items-center gap-1">
+                                        <i class="fa-solid fa-gauge-high text-amber-400"></i>
+                                        <span>ODOMETER MENDEKATI HABIS</span>
+                                    </span>
+                                    <span v-else-if="car._routineStatus.type === 'warning'" class="px-2 py-0.5 sm:py-1 bg-amber-950 text-amber-400 border border-amber-800 rounded-full text-[9px] sm:text-[10px] font-extrabold flex items-center gap-1">
+                                        <i class="fa-solid fa-clock font-normal"></i>
+                                        <span>SEGERA SERVIS</span>
+                                    </span>
+                                    <span v-else class="px-2 py-0.5 sm:py-1 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded-full text-[9px] sm:text-[10px] font-extrabold flex items-center gap-1">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        <span>AMAN</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950 p-2.5 sm:p-3 rounded-xl border border-slate-800/80 space-y-1.5">
+                                <div class="flex items-center justify-between text-[11px] sm:text-xs">
+                                    <span class="text-slate-400 font-semibold flex items-center gap-1.5">
+                                        <i class="fa-solid fa-calendar-check text-sky-400"></i>
+                                        <span>Servis Berikutnya</span>
+                                    </span>
+                                    <span class="font-mono font-extrabold text-amber-300 text-xs">
+                                        {{ car._nextServiceDateStr }}
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400 border-t border-slate-900 pt-1 font-mono">
+                                    <span class="flex items-center gap-1">
+                                        <i class="fa-solid fa-bullseye text-amber-400"></i>
+                                        <span>Target Odometer:</span>
+                                    </span>
+                                    <span class="text-sky-400 font-bold">{{ (car._nextServiceKm || 0).toLocaleString('id-ID') }} KM</span>
+                                </div>
+                                <div class="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400 border-t border-slate-900 pt-1">
+                                    <span class="flex items-center gap-1.5 text-slate-400">
+                                        <i class="fa-solid fa-gauge-high text-sky-400"></i>
+                                        <span>Odometer Terkini:</span>
+                                    </span>
+                                    <button @click.stop="openUpdateKmModal(car)" class="text-sky-400 hover:text-sky-300 font-mono font-extrabold text-xs flex items-center gap-1 px-2 py-0.5 bg-sky-950/60 hover:bg-sky-900/80 border border-sky-800/80 rounded-lg transition" title="Klik untuk update Odometer">
+                                        <span>{{ (car.currentKm || 0).toLocaleString('id-ID') }} KM</span>
+                                        <i class="fa-solid fa-pen-to-square text-[10px] text-sky-400"></i>
+                                    </button>
+                                </div>
+                                <!-- SISA ODOMETER DISPLAY WITH WARNING COLORING -->
+                                <div class="flex items-center justify-between text-[10px] sm:text-[11px] border-t border-slate-900 pt-1 font-mono">
+                                    <span class="text-slate-400">Sisa Kuota KM:</span>
+                                    <span :class="car._remainingKm <= 0 ? 'text-rose-400 font-bold animate-pulse' : (car._remainingKm <= 1500 ? 'text-amber-300 font-bold' : 'text-emerald-400 font-bold')">
+                                        {{ car._remainingKmStr }}
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400 border-t border-slate-900 pt-1">
+                                    <span class="flex items-center gap-1.5 text-slate-400">
+                                        <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                                        <span>Kontak Driver WA:</span>
+                                    </span>
+                                    <span class="text-emerald-400 font-mono font-bold text-[11px]">+{{ cleanPhone(car.driverPhone) || '-' }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-1.5 flex-wrap sm:flex-nowrap" @click.stop>
+                            <button @click.stop="openVehicleDrawer(car)" class="flex-1 py-2 px-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-square-poll-vertical text-sky-400"></i>
+                                <span>Rincian</span>
+                            </button>
+
+                            <button @click.stop="openEditDriverModal(car)" class="py-2 px-2.5 bg-indigo-950 hover:bg-indigo-900 border border-indigo-800 text-indigo-300 rounded-xl text-xs font-bold transition flex items-center gap-1" title="Update Kontak Driver & No. WA">
+                                <i class="fa-solid fa-user-pen text-indigo-400"></i>
+                                <span class="hidden sm:inline">Edit Driver</span>
+                            </button>
+
+                            <button @click.stop="sendWaMessageToDriver(car)" class="py-2 px-3 bg-emerald-950 hover:bg-emerald-900 border border-emerald-800 text-emerald-300 rounded-xl text-xs font-bold transition flex items-center gap-1" title="Kirim Pesan WA ke Driver">
+                                <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                                <span>WA Driver</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PUSAT WA ALERTS DRIVER TAB -->
+            <section v-if="currentTab === 'wa-alerts'" class="space-y-4 sm:space-y-6">
+                <div class="bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-800 space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-extrabold text-base sm:text-lg text-white flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                                <span>Pusat Peringatan & Dispatch WhatsApp Sopir</span>
+                            </h2>
+                            <p class="text-xs text-slate-400 mt-0.5">Daftar armada yang mendekati/melebihi tenggat waktu servis atau sisa odometer (&lt; 1.500 KM) beserta pengiriman pesan cepat via Bot WA API.</p>
+                        </div>
+                        <button @click="checkAndDispatchAutoScheduleWAAlerts(true)" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Kirim Peringatan ke Semua Sopir Jatuh Tempo</span>
+                        </button>
+                    </div>
+
+                    <!-- Due Drivers Alert Cards Grid -->
+                    <div v-if="dueVehiclesList.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div v-for="car in dueVehiclesList" :key="car.id" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm hover:border-emerald-500/50 transition">
+                            <div class="flex items-start justify-between border-b border-slate-800/80 pb-3">
+                                <div>
+                                    <span :class="car._daysRemaining !== null && car._daysRemaining <= 15 ? 'bg-rose-950 text-rose-400 border-rose-800' : (car._isKmWarning ? 'bg-amber-950 text-amber-300 border-amber-600' : 'bg-amber-950 text-amber-400 border-amber-800')" class="text-[10px] font-bold uppercase tracking-wider border px-2 py-0.5 rounded-md">
+                                        {{ car._daysRemaining !== null && car._daysRemaining <= 15 ? '🔴 Peringatan Kritis H-15' : (car._isKmWarning ? '🟡 Odometer Mendekati Habis (< 1.500 KM)' : '🟡 Peringatan H-30 Hari') }}
+                                    </span>
+                                    <h3 class="font-extrabold text-white text-base mt-1">{{ car.plate }} - {{ car.model }}</h3>
+                                </div>
+                                <span class="w-10 h-10 rounded-xl bg-emerald-950 text-emerald-400 border border-emerald-800 flex items-center justify-center text-xl shrink-0">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </span>
+                            </div>
+
+                            <div class="space-y-2 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Sopir UNS Bertanggung Jawab:</span>
+                                    <span class="font-bold text-white">{{ car.driver || 'Belum diisi' }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Nomor Kontak WhatsApp:</span>
+                                    <span class="font-mono font-bold text-emerald-400">+{{ cleanPhone(car.driverPhone) || '-' }}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Sisa Hari Servis:</span>
+                                    <span :class="car._daysRemaining !== null && car._daysRemaining <= 15 ? 'text-rose-400 font-bold' : 'text-amber-400 font-bold'" class="font-mono text-xs">
+                                        {{ car._daysRemainingStr }}
+                                    </span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Odometer Terkini / Sisa Kuota:</span>
+                                    <span class="font-mono font-bold text-sky-400">{{ (car.currentKm || 0).toLocaleString('id-ID') }} KM ({{ car._remainingKmStr }})</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold text-slate-400 uppercase">Preview Pesan Terformat:</label>
+                                <div class="bg-slate-900 text-emerald-300 p-3 rounded-xl font-mono text-[11px] whitespace-pre-wrap max-h-36 overflow-y-auto leading-relaxed border border-slate-800">
+{{ generateWaMessageText(car) }}
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2 pt-1">
+                                <button @click="sendWaMessageToDriver(car)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 transition">
+                                    <i class="fa-solid fa-robot text-base"></i> Kirim Pesan via Bot WA Ke +{{ cleanPhone(car.driverPhone) }}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div v-else class="bg-slate-950 border border-slate-800 rounded-2xl p-8 text-center space-y-2">
+                        <i class="fa-solid fa-circle-check text-emerald-400 text-3xl"></i>
+                        <h3 class="text-base font-bold text-white">Seluruh Armada Dalam Kondisi Prima</h3>
+                        <p class="text-xs text-slate-400">Tidak ada pengemudi yang membutuhkan notifikasi jatuh tempo saat ini.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- WA BOT API CONFIG & LOGS TAB -->
+            <section v-if="currentTab === 'wa-bot' && isAdmin" class="space-y-4 sm:space-y-6">
+                <div class="bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-800 space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-950 border border-emerald-800 text-emerald-400 flex items-center justify-center text-xl font-bold">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-extrabold text-base sm:text-lg text-white">Pengaturan Bot API WhatsApp & Log Audit</h2>
+                                <p class="text-xs text-slate-400">Konfigurasi Gateway HTTP API Bot WhatsApp, pemicu notifikasi otomatis, dan rekap log pengiriman.</p>
+                            </div>
+                        </div>
+                        <button @click="saveWaBotSettings" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 shadow">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan Bot
+                        </button>
+                    </div>
+
+                    <!-- BOT CONFIGURATION FORM -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-emerald-400 uppercase tracking-wider text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-plug"></i> Koneksi Gateway API Bot WhatsApp
+                                </h3>
+                                <span class="bg-sky-950 text-sky-400 border border-sky-800 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-cloud-arrow-up text-emerald-400"></i> Cloud Sync
+                                </span>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-300 mb-1">Provider WhatsApp Gateway API</label>
+                                <select v-model="waBotProvider" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-white font-bold focus:border-emerald-500 focus:outline-none">
+                                    <option value="fonnte">Fonnte (api.fonnte.com)</option>
+                                    <option value="wablas">Wablas Gateway</option>
+                                    <option value="whacenter">Whacenter</option>
+                                    <option value="custom">Custom Webhook / HTTP Endpoint</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-300 mb-1">API Token / Secret Key Gateway *</label>
+                                <input type="password" v-model="waBotToken" placeholder="Masukkan token API gateway WA Anda..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-white font-mono text-xs focus:border-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-slate-300 mb-1">URL Endpoint Send API</label>
+                                <input type="text" v-model="waBotApiUrl" placeholder="https://api.fonnte.com/send" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-white font-mono text-xs focus:border-emerald-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- AUTOMATED TRIGGERS TOGGLES -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                            <h3 class="font-bold text-amber-400 uppercase tracking-wider text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-bolt"></i> Pemicu Pengiriman Otomatis (Automated Triggers)
+                            </h3>
+                            <div class="space-y-2 pt-1">
+                                <label class="flex items-center justify-between p-2 bg-slate-900 rounded-xl border border-slate-800 cursor-pointer">
+                                    <span class="text-slate-300 font-semibold">Peringatan Jadwal H-30 Hari</span>
+                                    <input type="checkbox" v-model="enableAuto30DaysNotif" class="w-4 h-4 accent-emerald-500 rounded">
+                                </label>
+                                <label class="flex items-center justify-between p-2 bg-slate-900 rounded-xl border border-slate-800 cursor-pointer">
+                                    <span class="text-slate-300 font-semibold">Peringatan Kritis Jadwal H-15 Hari</span>
+                                    <input type="checkbox" v-model="enableAuto15DaysNotif" class="w-4 h-4 accent-emerald-500 rounded">
+                                </label>
+                                <label class="flex items-center justify-between p-2 bg-slate-900 rounded-xl border border-amber-800/80 cursor-pointer">
+                                    <span class="text-amber-300 font-bold">Peringatan Odometer Mendekati Habis (&lt; 1.500 KM)</span>
+                                    <input type="checkbox" v-model="enableAutoKmNotif" class="w-4 h-4 accent-amber-500 rounded">
+                                </label>
+                                <label class="flex items-center justify-between p-2 bg-slate-900 rounded-xl border border-slate-800 cursor-pointer">
+                                    <span class="text-slate-300 font-semibold">Notifikasi Mobil Baru Diajukan Servis</span>
+                                    <input type="checkbox" v-model="enableAutoSubmittedNotif" class="w-4 h-4 accent-emerald-500 rounded">
+                                </label>
+                                <label class="flex items-center justify-between p-2 bg-slate-900 rounded-xl border border-slate-800 cursor-pointer">
+                                    <span class="text-slate-300 font-semibold">Notifikasi Mobil Selesai Servis</span>
+                                    <input type="checkbox" v-model="enableAutoCompletedNotif" class="w-4 h-4 accent-emerald-500 rounded">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TEMPLATE EDITOR SECTION -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <h3 class="font-bold text-sky-400 uppercase tracking-wider text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-to-square"></i> Editor Template Draf Pesan WhatsApp
+                            </h3>
+                            <div class="flex gap-1 overflow-x-auto text-[10px]">
+                                <button @click="activeTemplateTab = 'default'" :class="activeTemplateTab === 'default' ? 'bg-sky-600 text-white font-bold' : 'bg-slate-900 text-slate-400'" class="px-2.5 py-1 rounded-lg">Default</button>
+                                <button @click="activeTemplateTab = '30days'" :class="activeTemplateTab === '30days' ? 'bg-sky-600 text-white font-bold' : 'bg-slate-900 text-slate-400'" class="px-2.5 py-1 rounded-lg">H-30 Hari</button>
+                                <button @click="activeTemplateTab = '15days'" :class="activeTemplateTab === '15days' ? 'bg-sky-600 text-white font-bold' : 'bg-slate-900 text-slate-400'" class="px-2.5 py-1 rounded-lg">H-15 Hari</button>
+                                <button @click="activeTemplateTab = 'km'" :class="activeTemplateTab === 'km' ? 'bg-amber-600 text-white font-bold' : 'bg-slate-900 text-slate-400'" class="px-2.5 py-1 rounded-lg">Sisa KM</button>
+                                <button @click="activeTemplateTab = 'submitted'" :class="activeTemplateTab === 'submitted' ? 'bg-sky-600 text-white font-bold' : 'bg-slate-900 text-slate-400'" class="px-2.5 py-1 rounded-lg">Diajukan</button>
+                                <button @click="activeTemplateTab = 'completed'" :class="activeTemplateTab === 'completed' ? 'bg-sky-600 text-white font-bold' : 'bg-slate-900 text-slate-400'" class="px-2.5 py-1 rounded-lg">Selesai</button>
+                            </div>
+                        </div>
+
+                        <div v-if="activeTemplateTab === 'default'">
+                            <textarea v-model="waTemplateText" rows="6" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-emerald-300 font-mono text-xs focus:border-emerald-500 focus:outline-none"></textarea>
+                        </div>
+                        <div v-else-if="activeTemplateTab === '30days'">
+                            <textarea v-model="waTemplate30Days" rows="6" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-emerald-300 font-mono text-xs focus:border-emerald-500 focus:outline-none"></textarea>
+                        </div>
+                        <div v-else-if="activeTemplateTab === '15days'">
+                            <textarea v-model="waTemplate15Days" rows="6" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-emerald-300 font-mono text-xs focus:border-emerald-500 focus:outline-none"></textarea>
+                        </div>
+                        <div v-else-if="activeTemplateTab === 'km'">
+                            <textarea v-model="waTemplateKm" rows="6" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-amber-300 font-mono text-xs focus:border-amber-500 focus:outline-none"></textarea>
+                        </div>
+                        <div v-else-if="activeTemplateTab === 'submitted'">
+                            <textarea v-model="waTemplateSubmitted" rows="6" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-sky-300 font-mono text-xs focus:border-sky-500 focus:outline-none"></textarea>
+                        </div>
+                        <div v-else-if="activeTemplateTab === 'completed'">
+                            <textarea v-model="waTemplateCompleted" rows="6" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-emerald-300 font-mono text-xs focus:border-emerald-500 focus:outline-none"></textarea>
+                        </div>
+
+                        <p class="text-[10px] text-slate-500">Tag variabel otomatis yang tersedia: <code>{nama_pengemudi}</code>, <code>{plat_nomor}</code>, <code>{model_kendaraan}</code>, <code>{km_sekarang}</code>, <code>{km_target_servis}</code>, <code>{tgl_servis}</code>, <code>{sisa_hari}</code>, <code>{sisa_km}</code>.</p>
+                    </div>
+
+                    <!-- LOG AUDIT TABLE -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-emerald-400"></i> Log Audit Pengiriman WA Bot ({{ waHistoryLogs.length }})
+                            </h3>
+                            <button @click="waHistoryLogs = []; safeSetStorage('uns_wa_history_logs', [])" class="px-2.5 py-1 bg-slate-800 hover:bg-rose-950 text-slate-400 hover:text-rose-300 rounded-lg text-xs font-bold transition">
+                                Bersihkan Log
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden text-xs">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-slate-300">
+                                    <thead class="bg-slate-900 text-slate-400 font-mono text-[10px] uppercase border-b border-slate-800">
+                                        <tr>
+                                            <th class="p-2.5">Waktu</th>
+                                            <th class="p-2.5">Sopir</th>
+                                            <th class="p-2.5">Nomor WA</th>
+                                            <th class="p-2.5">Plat</th>
+                                            <th class="p-2.5">Cuplikan Pesan</th>
+                                            <th class="p-2.5">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/80 font-mono text-[11px]">
+                                        <tr v-for="log in waHistoryLogs" :key="log.id" class="hover:bg-slate-900/50 transition">
+                                            <td class="p-2.5 text-slate-400 whitespace-nowrap">{{ log.timestamp }}</td>
+                                            <td class="p-2.5 text-white font-bold">{{ log.driverName }}</td>
+                                            <td class="p-2.5 text-emerald-400">+{{ log.driverPhone }}</td>
+                                            <td class="p-2.5 text-sky-400 font-bold">{{ log.plate }}</td>
+                                            <td class="p-2.5 text-slate-300 truncate max-w-xs">{{ log.messageSnippet }}</td>
+                                            <td class="p-2.5">
+                                                <span class="px-2 py-0.5 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded-full font-bold text-[10px]">{{ log.status }}</span>
+                                            </td>
+                                        </tr>
+                                        <tr v-if="!waHistoryLogs.length">
+                                            <td colspan="6" class="p-6 text-center text-slate-500">Belum ada riwayat pengiriman notifikasi Bot WA.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GOOGLE APPS SCRIPT 24/7 AUTOMATION SECTION -->
+            <section v-if="currentTab === 'apps-script' && isAdmin" class="space-y-4 sm:space-y-6">
+                <div class="bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-800 space-y-5">
+                    <div class="flex items-center gap-3 border-b border-slate-800 pb-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-950 border border-amber-800 text-amber-400 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-extrabold text-base sm:text-lg text-white">Solusi WhatsApp Otomatis 24/7 (Google Apps Script Cron Job)</h2>
+                            <p class="text-xs text-slate-400">Pengiriman peringatan jatuh tempo (H-30, H-15 &amp; Sisa KM) berjalan di server Google setiap hari secara otomatis tanpa perlu membuka browser komputer!</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3 text-xs">
+                        <h3 class="font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5 text-sm">
+                            <i class="fa-solid fa-list-check"></i> Petunjuk Aktivasi Skrip Otomatis 24/7 (Cuma 2 Menit):
+                        </h3>
+                        <ol class="list-decimal list-inside space-y-2 text-slate-300 leading-relaxed">
+                            <li>Buka <a href="https://script.google.com" target="_blank" class="text-sky-400 underline font-bold">Google Apps Script (script.google.com)</a> dan buat proyek baru (*New Project*).</li>
+                            <li>Klik tombol <strong class="text-emerald-400">"Salin Kode Skrip Google Apps Script"</strong> di bawah ini, lalu paste (tempel) ke editor kode Google Apps Script.</li>
+                            <li>Simpan (*Save*) lalu klik tombol <strong>Triggers</strong> (ikon jam pasir / jam di menu sebelah kiri).</li>
+                            <li>Pilih <strong>Add Trigger</strong>: Setel fungsi ke `checkAndSendFleetWaAlertsDaily`, event source `Time-driven`, type `Day timer`, jam misal `08:00 to 09:00`. Selesai!</li>
+                        </ol>
+                    </div>
+
+                    <!-- PRE-CONFIGURED GOOGLE APPS SCRIPT CODE EDITOR BOX -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-xs font-bold text-amber-300">Skrip Backend Google Apps Script (Auto-Configured untuk App ID: {{ appId }})</label>
+                            <button @click="copyAppsScriptCode" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>Salin Kode Skrip</span>
+                            </button>
+                        </div>
+                        <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-emerald-300 font-mono text-[11px] overflow-x-auto leading-relaxed max-h-96 select-all">{{ generatedAppsScriptCode }}</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONFIG BOT & AI MODAL (activeNotifModal) -->
+            <div v-if="activeNotifModal" class="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+                <div class="bg-slate-900 border border-slate-800 w-full max-w-xl rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-950 text-emerald-400 border border-emerald-800 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-sm text-white">Pengaturan Bot WA API &amp; Gemini AI</h3>
+                                <p class="text-[11px] text-slate-400">Atur Token Gateway WhatsApp &amp; Kunci Gemini AI API</p>
+                            </div>
+                        </div>
+                        <button @click="activeNotifModal = false" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+                    </div>
+
+                    <div class="space-y-4 text-xs">
+                        <!-- GEMINI AI API KEY -->
+                        <div class="bg-slate-950 p-3.5 rounded-xl border border-sky-800/80 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles text-sky-400 text-lg"></i>
+                                <span class="font-bold text-white">Google Gemini API Key (Analisis Pengajuan)</span>
+                            </div>
+                            <div class="relative">
+                                <input :type="showGeminiKey ? 'text' : 'password'" v-model="geminiApiKey" placeholder="AIzaSy..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 pr-10 text-white font-mono text-xs focus:border-sky-500 focus:outline-none">
+                                <button type="button" @click="showGeminiKey = !showGeminiKey" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                                    <i :class="showGeminiKey ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- WA BOT API GATEWAY CONFIG -->
+                        <div class="bg-slate-950 p-3.5 rounded-xl border border-emerald-800/80 space-y-3">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                                <div>
+                                    <span class="font-bold text-slate-200 block">WhatsApp Gateway Bot API</span>
+                                    <span class="text-[10px] text-slate-400">Target nomor &amp; Endpoint HTTP API Fonnte / Wablas</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">API Token / Secret Key *</label>
+                                <input type="password" v-model="waBotToken" placeholder="Token API Fonnte / Wablas..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-white font-mono text-xs focus:border-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">URL Endpoint Send API</label>
+                                <input type="text" v-model="waBotApiUrl" placeholder="https://api.fonnte.com/send" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-white font-mono text-xs focus:border-emerald-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- TOGGLES STATUS -->
+                        <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
+                            <span class="font-bold text-slate-200 block">Pemicu Otomatis (Triggers)</span>
+                            <div class="grid grid-cols-2 gap-2 text-[11px]">
+                                <label class="flex items-center gap-2 text-slate-300">
+                                    <input type="checkbox" v-model="enableAuto30DaysNotif" class="accent-emerald-500 rounded"> H-30 Hari
+                                </label>
+                                <label class="flex items-center gap-2 text-slate-300">
+                                    <input type="checkbox" v-model="enableAuto15DaysNotif" class="accent-emerald-500 rounded"> H-15 Hari
+                                </label>
+                                <label class="flex items-center gap-2 text-amber-300 font-bold">
+                                    <input type="checkbox" v-model="enableAutoKmNotif" class="accent-amber-500 rounded"> Sisa KM &lt; 1.500
+                                </label>
+                                <label class="flex items-center gap-2 text-slate-300">
+                                    <input type="checkbox" v-model="enableAutoSubmittedNotif" class="accent-emerald-500 rounded"> Diajukan Servis
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                            <button @click="activeNotifModal = false; currentTab = 'wa-bot';" class="text-sky-400 hover:underline font-bold text-xs">
+                                Edit Template &amp; Lihat Audit Log &rarr;
+                            </button>
+                            <div class="flex gap-2">
+                                <button type="button" @click="activeNotifModal = false" class="px-3 py-2 bg-slate-800 text-slate-300 rounded-xl font-bold">Batal</button>
+                                <button type="button" @click="saveWaBotSettings(); activeNotifModal = false;" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold shadow flex items-center gap-1.5">
+                                    <i class="fa-solid fa-floppy-disk"></i> Simpan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- LOGIN ADMIN MODAL -->
+            <div v-if="activeAdminModal" class="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-3 sm:p-4">
+                <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <div class="text-center space-y-1">
+                        <div class="w-11 h-11 bg-sky-500/10 text-sky-400 rounded-full flex items-center justify-center mx-auto text-lg border border-sky-500/20">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold text-white">Login Admin Armada</h3>
+                        <p class="text-xs text-slate-400">Masukkan Email &amp; Password Admin (Firebase Auth).</p>
+                    </div>
+
+                    <form @submit.prevent="loginAdmin" class="space-y-3 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">Email Admin</label>
+                            <input type="email" v-model="adminEmailInput" placeholder="admin@uns.ac.id" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:border-sky-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">Password Admin</label>
+                            <div class="relative">
+                                <input :type="showAdminPwd ? 'text' : 'password'" v-model="adminPasswordInput" placeholder="Password admin..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 pr-10 text-white focus:border-sky-500 focus:outline-none">
+                                <button type="button" @click="showAdminPwd = !showAdminPwd" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                                    <i :class="showAdminPwd ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end gap-2 pt-2">
+                            <button type="button" @click="activeAdminModal = false" class="flex-1 py-2 bg-slate-800 text-slate-300 rounded-xl font-bold">Batal</button>
+                            <button type="submit" class="flex-1 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl font-bold shadow">Login</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- QUICK EDIT DRIVER WA CONTACT MODAL -->
+            <div v-if="activeDriverModal" class="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-3 sm:p-4">
+                <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-950 text-emerald-400 border border-emerald-800 flex items-center justify-center text-lg">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-sm text-white">Edit Kontak &amp; No. WA Driver</h3>
+                                <p class="text-[11px] text-slate-400">Perbarui penanggung jawab &amp; nomor WhatsApp pengemudi</p>
+                            </div>
+                        </div>
+                        <button @click="activeDriverModal = false" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+                    </div>
+
+                    <form @submit.prevent="saveDriverContact" class="space-y-3.5 text-xs">
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">Armada Kendaraan</label>
+                            <input type="text" :value="driverForm.plate + ' - ' + driverForm.model" disabled class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-400 font-mono font-bold">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">Nama Pengemudi / Sopir UNS *</label>
+                            <input type="text" v-model="driverForm.driver" placeholder="Contoh: Pak Bambang / Pak Joko" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-white focus:border-emerald-500 focus:outline-none font-semibold">
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-slate-300 mb-1">Nomor WhatsApp Active Driver *</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-mono font-bold text-xs">+62</span>
+                                <input type="text" v-model="driverForm.driverPhone" placeholder="81225566778 atau 081225566778" required class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-12 pr-3 py-2.5 text-white font-mono text-xs focus:border-emerald-500 focus:outline-none">
+                            </div>
+                            <p class="text-[10px] text-slate-500 mt-1">Dapat diisi diawali angka 08... atau langsung 8... Sistem mengonversi otomatis ke format WA.</p>
+                        </div>
+
+                        <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+                            <button type="button" @click="activeDriverModal = false" class="px-3 py-2 bg-slate-800 text-slate-300 rounded-xl font-bold">Batal</button>
+                            <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold shadow flex items-center gap-1.5">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>Simpan Kontak Driver</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- APPS SCRIPT SETUP MODAL -->
+            <div v-if="activeAppsScriptModal" class="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+                <div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-9 h-9 rounded-xl bg-amber-950 text-amber-400 border border-amber-800 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-sm text-white">Setup WA Otomatis 24/7 (Google Apps Script)</h3>
+                                <p class="text-[11px] text-slate-400">Kirim WA otomatis di background tanpa perlu buka browser web</p>
+                            </div>
+                        </div>
+                        <button @click="activeAppsScriptModal = false" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+                    </div>
+
+                    <div class="space-y-4 text-xs">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                            <span class="font-bold text-amber-400 block">Bagaimana Cara Kerjanya?</span>
+                            <p class="text-slate-300 leading-relaxed">
+                                Google Apps Script berjalan gratis di server Google setiap hari (Time-driven trigger). Skrip mengecek data armada di Firebase RTDB secara otomatis. Jika ada kendaraan H-30, H-15 hari, atau sisa Odometer &lt; 1.500 KM, skrip memanggil API Gateway Bot WA untuk mengirimkan pesan langsung ke pengemudi.
+                            </p>
+                        </div>
+
+                        <div class="flex justify-end gap-2">
+                            <button @click="copyAppsScriptCode" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 shadow">
+                                <i class="fa-solid fa-copy"></i> Salin Kode Skrip
+                            </button>
+                            <button @click="activeAppsScriptModal = false; currentTab = 'apps-script';" class="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-xs shadow">
+                                Buka Halaman Panduan Lengkap
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast Notification -->
+            <div v-if="toast && toast.show" :class="toast.type === 'success' ? 'bg-emerald-600' : 'bg-rose-600'" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 text-white px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-bold transition-all duration-300 max-w-[90vw]">
+                <i :class="toast.type === 'success' ? 'fa-solid fa-circle-check' : 'fa-solid fa-circle-exclamation'"></i>
+                <span class="truncate">{{ toast.message }}</span>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInWithEmailAndPassword, 
+            signInAnonymously,
+            signOut, 
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getDatabase, ref, set, remove, onValue, update } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+        import { createApp } from "https://cdn.jsdelivr.net/npm/vue@3.4.21/dist/vue.esm-browser.prod.js";
+
+        function safeGetRawStorage(key, fallback = '') {
+            try {
+                const item = localStorage.getItem(key);
+                return (item !== null && item !== undefined) ? item : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeGetStorage(key, fallback = null) {
+            try {
+                const item = localStorage.getItem(key);
+                if (!item || item === 'undefined' || item === 'null') return fallback;
+                return JSON.parse(item);
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(key, val) {
+            try {
+                localStorage.setItem(key, typeof val === 'string' ? val : JSON.stringify(val));
+            } catch (e) {
+                console.warn('Gagal menyimpan ke localStorage:', e);
+            }
+        }
+
+        const rawAppId = typeof __app_id !== 'undefined' ? __app_id : 'uns-fleet-service';
+        const appId = String(rawAppId).replace(/[\/\.\#\$\[\]]/g, '_');
+
+        let rawFirebaseConfig = {
+            apiKey: "AIzaSyDKnUCUnDoPnhX9sW4QPJ6v4nQ2ZyMYo1k",
+            authDomain: "uns-fleet-management.firebaseapp.com",
+            databaseURL: "https://uns-fleet-management-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "uns-fleet-management",
+            storageBucket: "uns-fleet-management.firebasestorage.app",
+            messagingSenderId: "962442933742",
+            appId: "1:962442933742:web:b71d585ad4b13d8fb7caff",
+            measurementId: "G-YDT2FCDM9M"
+        };
+
+        const DEFAULT_WA_TEMPLATE = `Halo Mas {nama_pengemudi}, 
+
+Pemberitahuan jadwal perawatan & servis berkala kendaraan armada UNS yang Anda kendarai:
+
+Plat Nomor: {plat_nomor} ({model_kendaraan})
+Odometer Saat Ini: {km_sekarang} KM
+Target Servis Rutin: {km_target_servis} KM / Tanggal: {tgl_servis}
+
+Mohon dapat segera berkoordinasi dengan pengelola armada atau melakukan kunjungan ke bengkel resmi/rekanan ya.
+
+Terima kasih,
+Tim Operational & Fleet Care UNS`;
+
+        const DEFAULT_WA_TEMPLATE_30 = `⏳ *PERINGATAN JADWAL SERVIS (H-30 HARI)*
+
+Halo Mas {nama_pengemudi},
+
+Pemberitahuan bahwa jadwal perawatan berkala kendaraan yang Anda kendarai tersisa *{sisa_hari} hari lagi* ({tgl_servis}).
+
+Plat Nomor: *{plat_nomor}* ({model_kendaraan})
+Odometer Terkini: {km_sekarang} KM (Target: {km_target_servis} KM)
+
+Mohon untuk mempersiapkan waktu & koordinasi perawatan armada kendaraan UNS.
+
+Terima kasih,
+Tim Operational & Fleet Care UNS`;
+
+        const DEFAULT_WA_TEMPLATE_15 = `⚠️ *PERINGATAN KRITIS SERVIS KENDARAAN (H-15 HARI)*
+
+Halo Mas {nama_pengemudi},
+
+PERHATIAN KHUSUS: Jadwal perawatan berkala kendaraan Anda tinggal *{sisa_hari} hari lagi!* ({tgl_servis}).
+
+Plat Nomor: *{plat_nomor}* ({model_kendaraan})
+Odometer Terkini: {km_sekarang} KM (Target: {km_target_servis} KM)
+
+Harap segera menjadwalkan kunjungan ke bengkel mitra agar kendaraan tetap dalam kondisi aman & optimal.
+
+Terima kasih,
+Tim Operational & Fleet Care UNS`;
+
+        const DEFAULT_WA_TEMPLATE_KM = `🚘 *PERINGATAN KUOTA ODOMETER MENDEKATI HABIS*
+
+Halo Mas {nama_pengemudi},
+
+Pemberitahuan bahwa Odometer kendaraan armada UNS yang Anda kendarai tersisa *{sisa_km}* lagi sebelum batas servis berkala.
+
+Plat Nomor: *{plat_nomor}* ({model_kendaraan})
+Odometer Terkini: {km_sekarang} KM (Target Servis: {km_target_servis} KM)
+
+Harap melakukan koordinasi pengajuan servis agar performa mesin tetap terjaga.
+
+Terima kasih,
+Tim Operational & Fleet Care UNS`;
+
+        let app, db, auth;
+        try {
+            app = initializeApp(rawFirebaseConfig);
+            db = getDatabase(app);
+            auth = getAuth(app);
+        } catch (e) {
+            console.error("Firebase setup error:", e);
+        }
+
+        const vueApp = createApp({
+            data() {
+                return {
+                    currentTab: 'dashboard',
+                    isAdmin: false,
+                    adminEmailInput: safeGetRawStorage('uns_admin_email', ''),
+                    adminPasswordInput: '',
+                    showAdminPwd: false,
+                    showGeminiKey: false,
+
+                    searchQuery: '',
+                    categoryFilter: 'ALL',
+                    statusFilter: 'ALL',
+                    vehicleSortOption: 'URGENT_FIRST',
+
+                    activeAdminModal: false,
+                    activeInServiceModal: false,
+                    activeVehicleDrawer: false,
+                    activeMasterDataModal: false,
+                    activeVehicleModal: false,
+                    activeCloudModal: false,
+                    activeUpdateKmModal: false,
+                    activeNotifModal: false,
+                    activeDriverModal: false,
+                    activeAppsScriptModal: false,
+
+                    geminiApiKey: safeGetRawStorage('uns_gemini_api_key', ''),
+                    
+                    /* BOT API WA CONFIG */
+                    waBotProvider: safeGetRawStorage('uns_wa_bot_provider', 'fonnte'),
+                    waBotToken: safeGetRawStorage('uns_wa_bot_token', ''),
+                    waBotApiUrl: safeGetRawStorage('uns_wa_bot_api_url', 'https://api.fonnte.com/send'),
+                    enableAutoBotSend: safeGetStorage('uns_enable_auto_bot_send', true),
+
+                    /* AUTOMATED NOTIFICATION TRIGGERS (<30 DAYS, <15 DAYS, ODOMETER LOW, SUBMITTED, COMPLETED) */
+                    enableAuto30DaysNotif: safeGetStorage('uns_enable_auto_30days', true),
+                    enableAuto15DaysNotif: safeGetStorage('uns_enable_auto_15days', true),
+                    enableAutoKmNotif: safeGetStorage('uns_enable_auto_km', true),
+                    enableAutoSubmittedNotif: safeGetStorage('uns_enable_auto_submitted', true),
+                    enableAutoCompletedNotif: safeGetStorage('uns_enable_auto_completed', true),
+
+                    activeTemplateTab: 'default',
+                    waTemplateText: safeGetRawStorage('uns_wa_template', DEFAULT_WA_TEMPLATE),
+                    waTemplate30Days: safeGetRawStorage('uns_wa_template_30', DEFAULT_WA_TEMPLATE_30),
+                    waTemplate15Days: safeGetRawStorage('uns_wa_template_15', DEFAULT_WA_TEMPLATE_15),
+                    waTemplateKm: safeGetRawStorage('uns_wa_template_km', DEFAULT_WA_TEMPLATE_KM),
+
+                    waHistoryLogs: safeGetStorage('uns_wa_history_logs', []),
+                    sentAutoAlertTracker: safeGetStorage('uns_sent_auto_alerts', {}),
+
+                    selectedDrawerVehicle: null,
+                    cloudStatus: 'loading',
+                    toast: { show: false, message: '', type: 'success' },
+
+                    driverForm: { vehicleId: '', plate: '', model: '', driver: '', driverPhone: '' },
+                    updateKmForm: { vehicleId: '', currentKm: 0, newKm: 0, resetService: false },
+                    inServiceForm: { vehicleId: '', workshop: '', date: new Date().toISOString().substring(0, 10), km: '', notes: '' },
+                    vehicleForm: { id: null, plate: '', model: '', driver: '', driverPhone: '', category: 'Operasional', currentKm: 0, isUnderService: false },
+
+                    vehicles: safeGetStorage('uns_vehicles', [])
+                };
+            },
+
+            created() {
+                if (!Array.isArray(this.vehicles) || !this.vehicles.length) {
+                    this.loadSampleData();
+                }
+                this.initFirebase();
+            },
+
+            computed: {
+                appId() { return appId; },
+
+                generatedAppsScriptCode() {
+                    return `// =========================================================================
+// GOOGLE APPS SCRIPT 24/7 AUTOMATION FOR AUTOMAN UNS
+// Berjalan Otomatis Setiap Hari di Server Google Tanpa Buka Web Browser!
+// =========================================================================
+
+function checkAndSendFleetWaAlertsDaily() {
+  var FIREBASE_URL = "${rawFirebaseConfig.databaseURL}";
+  var APP_ID = "${appId}";
+  var WA_TOKEN = "${this.waBotToken || 'MASUKKAN_TOKEN_GATEWAY_WA_ANDA'}";
+  var WA_ENDPOINT = "${this.waBotApiUrl || 'https://api.fonnte.com/send'}";
+
+  // 0. Sinkronisasi Otomatis Pengaturan Bot dari Firebase Cloud
+  try {
+    var setRes = UrlFetchApp.fetch(FIREBASE_URL + "/artifacts/" + APP_ID + "/public/data/settings.json");
+    if (setRes.getResponseCode() === 200) {
+      var setObj = JSON.parse(setRes.getContentText());
+      if (setObj && setObj.waBotToken) WA_TOKEN = setObj.waBotToken;
+      if (setObj && setObj.waBotApiUrl) WA_ENDPOINT = setObj.waBotApiUrl;
+    }
+  } catch (e) {}
+
+  // 1. Ambil Data Armada dari Firebase Realtime Database
+  var res = UrlFetchApp.fetch(FIREBASE_URL + "/artifacts/" + APP_ID + "/public/data/vehicles.json");
+  if (res.getResponseCode() !== 200) return;
+  var data = JSON.parse(res.getContentText());
+  if (!data) return;
+
+  var vehicles = Array.isArray(data) ? data : Object.values(data);
+  var today = new Date();
+  today.setHours(0,0,0,0);
+
+  vehicles.forEach(function(v) {
+    if (!v || !v.driverPhone) return;
+    
+    var currentKm = Number(v.currentKm) || 0;
+    var lastKm = Number(v.lastServiceKm) || 0;
+    var intervalKm = 7000;
+    var remainingKm = intervalKm - (currentKm - lastKm);
+
+    var daysRemaining = null;
+    if (v.lastServiceDate) {
+      var lastD = new Date(v.lastServiceDate);
+      var nextD = new Date(lastD.getFullYear(), lastD.getMonth() + 6, lastD.getDate());
+      nextD.setHours(0,0,0,0);
+      daysRemaining = Math.ceil((nextD.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    }
+
+    var phone = String(v.driverPhone).replace(/\\D/g, '');
+    if (phone.indexOf('0') === 0) phone = '62' + phone.substring(1);
+
+    var msg = "";
+    if (daysRemaining !== null && daysRemaining > 0 && daysRemaining <= 15) {
+      msg = "⚠️ *PERINGATAN KRITIS SERVIS (H-" + daysRemaining + " HARI)*\\n\\nHalo Mas " + (v.driver || 'Pengemudi UNS') + ",\\nJadwal perawatan armada *"+v.plate+"* ("+(v.model||'')+ ") tersisa *" + daysRemaining + " hari lagi*.\\nMohon segera agendakan ke bengkel mitra.\\n\\nSalam,\\nFleet Care UNS";
+    } else if (remainingKm > 0 && remainingKm <= 1500) {
+      msg = "🚘 *PERINGATAN KUOTA ODOMETER MENDEKATI HABIS*\\n\\nHalo Mas " + (v.driver || 'Pengemudi UNS') + ",\\nSisa kuota Odometer armada *"+v.plate+"* tersisa *" + remainingKm + " KM* lagi.\\nOdometer Terkini: " + currentKm + " KM.\\n\\nSalam,\\nFleet Care UNS";
+    } else if (daysRemaining !== null && daysRemaining > 15 && daysRemaining <= 30) {
+      msg = "⏳ *PERINGATAN JADWAL SERVIS (H-" + daysRemaining + " HARI)*\\n\\nHalo Mas " + (v.driver || 'Pengemudi UNS') + ",\\nJadwal perawatan armada *"+v.plate+"* ("+(v.model||'')+ ") tersisa *" + daysRemaining + " hari lagi*.\\n\\nSalam,\\nFleet Care UNS";
+    }
+
+    if (msg !== "" && WA_TOKEN !== "") {
+      var payload = { target: phone, message: msg };
+      var options = {
+        method: "post",
+        headers: { "Authorization": WA_TOKEN, "Content-Type": "application/json" },
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      };
+      UrlFetchApp.fetch(WA_ENDPOINT, options);
+    }
+  });
+}`;
+                },
+
+                processedVehicles() {
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    return (this.vehicles || []).map(car => {
+                        if (!car) return null;
+
+                        const currentKm = Number(car.currentKm) || 0;
+                        const lastServiceKm = Number(car.lastServiceKm) || 0;
+                        const intervalKm = 7000;
+                        const diffKm = Math.max(0, currentKm - lastServiceKm);
+                        const remainingKm = intervalKm - diffKm;
+                        const kmPercent = Math.min(100, Math.round((diffKm / intervalKm) * 100));
+
+                        let isDateDanger = false, isDateWarning = false, daysRemaining = null, datePercent = 0;
+                        let nextServiceDateStr = '-';
+
+                        if (car.lastServiceDate) {
+                            const lastD = this.parseLocalDate(car.lastServiceDate);
+                            if (lastD) {
+                                const nextD = new Date(lastD.getFullYear(), lastD.getMonth() + 6, lastD.getDate());
+                                nextD.setHours(0, 0, 0, 0);
+                                nextServiceDateStr = `${String(nextD.getDate()).padStart(2, '0')}-${String(nextD.getMonth() + 1).padStart(2, '0')}-${nextD.getFullYear()}`;
+                                
+                                daysRemaining = Math.ceil((nextD.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+                                if (daysRemaining <= 0) {
+                                    isDateDanger = true;
+                                    datePercent = 100;
+                                } else if (daysRemaining <= 30) {
+                                    isDateWarning = true;
+                                    datePercent = Math.min(100, Math.round(((180 - daysRemaining) / 180) * 100));
+                                } else {
+                                    datePercent = Math.min(100, Math.round(((180 - daysRemaining) / 180) * 100));
+                                }
+                            }
+                        }
+
+                        const isKmWarning = remainingKm > 0 && remainingKm <= 1500;
+                        const isKmDanger = remainingKm <= 0;
+
+                        let remainingKmStr = '';
+                        if (remainingKm > 0) remainingKmStr = `Sisa ${remainingKm.toLocaleString('id-ID')} KM`;
+                        else if (remainingKm === 0) remainingKmStr = '0 KM (Jatuh Tempo)';
+                        else remainingKmStr = `Lewat ${Math.abs(remainingKm).toLocaleString('id-ID')} KM`;
+
+                        let daysRemainingStr = '';
+                        if (daysRemaining === null) daysRemainingStr = '-';
+                        else if (daysRemaining > 0) daysRemainingStr = `Sisa ${daysRemaining} Hari`;
+                        else if (daysRemaining === 0) daysRemainingStr = 'Jatuh Tempo Hari Ini';
+                        else daysRemainingStr = `Lewat ${Math.abs(daysRemaining)} Hari`;
+
+                        let routineStatus = { label: `Sisa ${(intervalKm - diffKm).toLocaleString('id-ID')} KM`, type: 'safe', percent: Math.max(kmPercent, datePercent) };
+
+                        if (diffKm >= intervalKm || isDateDanger) {
+                            let labelText = '';
+                            if (diffKm >= intervalKm && daysRemaining !== null && daysRemaining < 0) {
+                                labelText = `Lewat ${(diffKm - intervalKm).toLocaleString('id-ID')} KM / ${Math.abs(daysRemaining)} Hari`;
+                            } else if (diffKm >= intervalKm) {
+                                labelText = `Lewat ${(diffKm - intervalKm).toLocaleString('id-ID')} KM`;
+                            } else if (daysRemaining !== null && daysRemaining < 0) {
+                                labelText = `Lewat ${Math.abs(daysRemaining)} Hari`;
+                            } else {
+                                labelText = 'Jatuh Tempo Waktu';
+                            }
+                            routineStatus = { label: labelText, type: 'danger', percent: 100 };
+                        } else if (diffKm >= (intervalKm - 1500) || isDateWarning || isKmWarning) {
+                            let labelText = `Sisa ${(intervalKm - diffKm).toLocaleString('id-ID')} KM`;
+                            if (daysRemaining !== null && daysRemaining >= 0 && daysRemaining <= 30) {
+                                labelText = `Sisa ${daysRemaining} Hari`;
+                            }
+                            routineStatus = { label: labelText, type: 'warning', percent: Math.max(kmPercent, datePercent) };
+                        }
+
+                        let urgencyScore = -9999;
+                        if (!car.isUnderService) {
+                            const kmRatio = diffKm / intervalKm;
+                            let timeRatio = 0;
+                            if (car.lastServiceDate) {
+                                const lastD = this.parseLocalDate(car.lastServiceDate);
+                                if (lastD) {
+                                    const daysElapsed = Math.max(0, Math.ceil((today.getTime() - lastD.getTime()) / (1000 * 60 * 60 * 24)));
+                                    timeRatio = daysElapsed / 180;
+                                }
+                            }
+                            urgencyScore = Math.max(kmRatio, timeRatio);
+                        }
+
+                        return {
+                            ...car,
+                            _routineStatus: routineStatus,
+                            _remainingKm: remainingKm,
+                            _remainingKmStr: remainingKmStr,
+                            _isKmWarning: isKmWarning,
+                            _isKmDanger: isKmDanger,
+                            _daysRemaining: daysRemaining,
+                            _daysRemainingStr: daysRemainingStr,
+                            _urgencyScore: urgencyScore,
+                            _nextServiceKm: lastServiceKm + intervalKm,
+                            _nextServiceDateStr: nextServiceDateStr
+                        };
+                    }).filter(Boolean);
+                },
+
+                visibleVehicles() { return this.processedVehicles; },
+                routineVehiclesCount() { return this.processedVehicles.filter(v => v._routineStatus.type === 'safe').length; },
+                urgentVehiclesCount() { return this.processedVehicles.filter(v => v._routineStatus.type === 'warning').length; },
+                kmWarningCount() { return this.processedVehicles.filter(v => v._isKmWarning).length; },
+                expiredVehiclesCount() { return this.processedVehicles.filter(v => v._routineStatus.type === 'danger').length; },
+                
+                dueVehiclesList() {
+                    return this.processedVehicles.filter(v => v._routineStatus.type === 'warning' || v._routineStatus.type === 'danger' || v._isKmWarning);
+                },
+
+                filteredVehicles() {
+                    let list = this.processedVehicles.filter(car => {
+                        const q = this.searchQuery ? this.searchQuery.toLowerCase() : '';
+                        const matchesSearch = !q || (car.plate && car.plate.toLowerCase().includes(q)) || 
+                                              (car.model && car.model.toLowerCase().includes(q)) || 
+                                              (car.driver && car.driver.toLowerCase().includes(q));
+                        const matchesCategory = this.categoryFilter === 'ALL' || car.category === this.categoryFilter;
+                        let matchesStatus = true;
+                        if (this.statusFilter === 'JATUH_TEMPO') matchesStatus = car._routineStatus.type === 'danger';
+                        else if (this.statusFilter === 'SEGERA') matchesStatus = car._routineStatus.type === 'warning';
+                        else if (this.statusFilter === 'KM_WARNING') matchesStatus = car._isKmWarning;
+                        else if (this.statusFilter === 'AMAN') matchesStatus = car._routineStatus.type === 'safe';
+                        else if (this.statusFilter === 'IN_SERVICE') matchesStatus = Boolean(car.isUnderService);
+                        return matchesSearch && matchesCategory && matchesStatus;
+                    });
+
+                    list.sort((a, b) => {
+                        if (this.vehicleSortOption === 'URGENT_FIRST' || this.vehicleSortOption === 'URGENT_LAST') {
+                            return this.vehicleSortOption === 'URGENT_FIRST' ? (b._urgencyScore - a._urgencyScore) : (a._urgencyScore - b._urgencyScore);
+                        } else if (this.vehicleSortOption === 'PLATE_ASC') {
+                            return (a.plate || '').localeCompare(b.plate || '');
+                        } else if (this.vehicleSortOption === 'KM_DESC') {
+                            return (Number(b.currentKm) || 0) - (Number(a.currentKm) || 0);
+                        }
+                        return 0;
+                    });
+
+                    return list;
+                }
+            },
+
+            methods: {
+                copyAppsScriptCode() {
+                    try {
+                        const textarea = document.createElement('textarea');
+                        textarea.value = this.generatedAppsScriptCode;
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        this.showToast('Skrip Google Apps Script berhasil disalin ke clipboard!', 'success');
+                    } catch (e) {
+                        this.showToast('Gagal menyalin skrip.', 'error');
+                    }
+                },
+
+                openAddVehicleModal() {
+                    this.vehicleForm = { id: null, plate: '', model: '', driver: '', driverPhone: '', category: 'Operasional', currentKm: 0, isUnderService: false };
+                    this.activeVehicleModal = true;
+                },
+
+                openEditVehicleModal(car) {
+                    this.vehicleForm = { 
+                        id: car.id, 
+                        plate: car.plate, 
+                        model: car.model, 
+                        driver: car.driver || '', 
+                        driverPhone: car.driverPhone || '', 
+                        category: car.category || 'Operasional', 
+                        currentKm: car.currentKm || 0, 
+                        isUnderService: Boolean(car.isUnderService)
+                    };
+                    this.activeVehicleModal = true;
+                },
+
+                openEditDriverModal(car) {
+                    if (!car) return;
+                    this.driverForm = {
+                        vehicleId: car.id,
+                        plate: car.plate,
+                        model: car.model,
+                        driver: car.driver || '',
+                        driverPhone: car.driverPhone || ''
+                    };
+                    this.activeDriverModal = true;
+                },
+
+                saveDriverContact() {
+                    const car = (this.vehicles || []).find(v => v && v.id === this.driverForm.vehicleId);
+                    if (car) {
+                        car.driver = this.driverForm.driver.trim();
+                        car.driverPhone = this.cleanPhone(this.driverForm.driverPhone);
+                        safeSetStorage('uns_vehicles', this.vehicles);
+                        this.syncVehicleToCloud(car);
+                        this.showToast(`Kontak WA pengemudi ${car.plate} (${car.driver}) berhasil diperbarui!`, 'success');
+                        this.activeDriverModal = false;
+                    }
+                },
+
+                saveVehicle() {
+                    if (!this.vehicleForm.plate || !this.vehicleForm.model) {
+                        this.showToast('Plat dan Model wajib diisi!', 'error');
+                        return;
+                    }
+                    let carToSync = null;
+                    const cleanedPhone = this.cleanPhone(this.vehicleForm.driverPhone);
+
+                    if (this.vehicleForm.id) {
+                        const idx = this.vehicles.findIndex(v => v && v.id === this.vehicleForm.id);
+                        if (idx !== -1) {
+                            this.vehicles[idx] = { 
+                                ...this.vehicles[idx],
+                                ...this.vehicleForm, 
+                                driverPhone: cleanedPhone 
+                            };
+                            carToSync = this.vehicles[idx];
+                        }
+                    } else {
+                        const newCar = {
+                            ...this.vehicleForm,
+                            id: this.vehicleForm.plate.toUpperCase().trim(),
+                            plate: this.vehicleForm.plate.toUpperCase().trim(),
+                            driverPhone: cleanedPhone,
+                            lastServiceKm: this.vehicleForm.currentKm || 0,
+                            lastServiceDate: new Date().toISOString().substring(0, 10)
+                        };
+                        this.vehicles.push(newCar);
+                        carToSync = newCar;
+                    }
+                    safeSetStorage('uns_vehicles', this.vehicles);
+                    if (carToSync) {
+                        this.syncVehicleToCloud(carToSync);
+                    }
+                    this.activeVehicleModal = false;
+                    this.showToast('Data armada & nomor WhatsApp pengemudi berhasil disimpan!', 'success');
+                },
+
+                initFirebase() {
+                    if (!auth || !db) { this.cloudStatus = 'error'; return; }
+                    try {
+                        onAuthStateChanged(auth, (user) => {
+                            if (user) {
+                                this.isAdmin = !user.isAnonymous;
+                                this.cloudStatus = 'connected';
+                            } else {
+                                signInAnonymously(auth);
+                                this.cloudStatus = 'connected';
+                            }
+                        });
+                        this.setupRealtimeListeners();
+                    } catch (e) {
+                        this.cloudStatus = 'error';
+                    }
+                },
+
+                setupRealtimeListeners() {
+                    if (!db) return;
+
+                    // REALTIME LISTENER UNTUK PENGATURAN BOT & TEMPLATE WA DARI FIREBASE CLOUD
+                    onValue(ref(db, `artifacts/${appId}/public/data/settings`), snap => {
+                        const settings = snap.val();
+                        if (settings) {
+                            if (settings.geminiApiKey !== undefined) { this.geminiApiKey = settings.geminiApiKey; safeSetStorage('uns_gemini_api_key', settings.geminiApiKey); }
+                            if (settings.waBotProvider !== undefined) { this.waBotProvider = settings.waBotProvider; safeSetStorage('uns_wa_bot_provider', settings.waBotProvider); }
+                            if (settings.waBotToken !== undefined) { this.waBotToken = settings.waBotToken; safeSetStorage('uns_wa_bot_token', settings.waBotToken); }
+                            if (settings.waBotApiUrl !== undefined) { this.waBotApiUrl = settings.waBotApiUrl; safeSetStorage('uns_wa_bot_api_url', settings.waBotApiUrl); }
+
+                            if (settings.enableAuto30DaysNotif !== undefined) { this.enableAuto30DaysNotif = settings.enableAuto30DaysNotif; safeSetStorage('uns_enable_auto_30days', settings.enableAuto30DaysNotif); }
+                            if (settings.enableAuto15DaysNotif !== undefined) { this.enableAuto15DaysNotif = settings.enableAuto15DaysNotif; safeSetStorage('uns_enable_auto_15days', settings.enableAuto15DaysNotif); }
+                            if (settings.enableAutoKmNotif !== undefined) { this.enableAutoKmNotif = settings.enableAutoKmNotif; safeSetStorage('uns_enable_auto_km', settings.enableAutoKmNotif); }
+                            if (settings.enableAutoSubmittedNotif !== undefined) { this.enableAutoSubmittedNotif = settings.enableAutoSubmittedNotif; safeSetStorage('uns_enable_auto_submitted', settings.enableAutoSubmittedNotif); }
+                            if (settings.enableAutoCompletedNotif !== undefined) { this.enableAutoCompletedNotif = settings.enableAutoCompletedNotif; safeSetStorage('uns_enable_auto_completed', settings.enableAutoCompletedNotif); }
+
+                            if (settings.waTemplateText !== undefined) { this.waTemplateText = settings.waTemplateText; safeSetStorage('uns_wa_template', settings.waTemplateText); }
+                            if (settings.waTemplate30Days !== undefined) { this.waTemplate30Days = settings.waTemplate30Days; safeSetStorage('uns_wa_template_30', settings.waTemplate30Days); }
+                            if (settings.waTemplate15Days !== undefined) { this.waTemplate15Days = settings.waTemplate15Days; safeSetStorage('uns_wa_template_15', settings.waTemplate15Days); }
+                            if (settings.waTemplateKm !== undefined) { this.waTemplateKm = settings.waTemplateKm; safeSetStorage('uns_wa_template_km', settings.waTemplateKm); }
+                        }
+                    });
+
+                    // REALTIME LISTENER UNTUK ARMADA KENDARAAN
+                    onValue(ref(db, `artifacts/${appId}/public/data/vehicles`), snap => {
+                        const data = snap.val();
+                        if (data) {
+                            this.vehicles = Array.isArray(data) ? data : Object.values(data);
+                            safeSetStorage('uns_vehicles', this.vehicles);
+                        }
+                    });
+                },
+
+                async saveSettingsToCloud() {
+                    const settingsObj = {
+                        geminiApiKey: this.geminiApiKey || '',
+                        waBotProvider: this.waBotProvider || 'fonnte',
+                        waBotToken: this.waBotToken || '',
+                        waBotApiUrl: this.waBotApiUrl || 'https://api.fonnte.com/send',
+                        enableAuto30DaysNotif: Boolean(this.enableAuto30DaysNotif),
+                        enableAuto15DaysNotif: Boolean(this.enableAuto15DaysNotif),
+                        enableAutoKmNotif: Boolean(this.enableAutoKmNotif),
+                        enableAutoSubmittedNotif: Boolean(this.enableAutoSubmittedNotif),
+                        enableAutoCompletedNotif: Boolean(this.enableAutoCompletedNotif),
+                        waTemplateText: this.waTemplateText || '',
+                        waTemplate30Days: this.waTemplate30Days || '',
+                        waTemplate15Days: this.waTemplate15Days || '',
+                        waTemplateKm: this.waTemplateKm || '',
+                        updatedAt: new Date().toISOString()
+                    };
+
+                    safeSetStorage('uns_gemini_api_key', settingsObj.geminiApiKey);
+                    safeSetStorage('uns_wa_bot_provider', settingsObj.waBotProvider);
+                    safeSetStorage('uns_wa_bot_token', settingsObj.waBotToken);
+                    safeSetStorage('uns_wa_bot_api_url', settingsObj.waBotApiUrl);
+                    safeSetStorage('uns_enable_auto_30days', settingsObj.enableAuto30DaysNotif);
+                    safeSetStorage('uns_enable_auto_15days', settingsObj.enableAuto15DaysNotif);
+                    safeSetStorage('uns_enable_auto_km', settingsObj.enableAutoKmNotif);
+                    safeSetStorage('uns_enable_auto_submitted', settingsObj.enableAutoSubmittedNotif);
+                    safeSetStorage('uns_enable_auto_completed', settingsObj.enableAutoCompletedNotif);
+                    safeSetStorage('uns_wa_template', settingsObj.waTemplateText);
+                    safeSetStorage('uns_wa_template_30', settingsObj.waTemplate30Days);
+                    safeSetStorage('uns_wa_template_15', settingsObj.waTemplate15Days);
+                    safeSetStorage('uns_wa_template_km', settingsObj.waTemplateKm);
+
+                    if (db) {
+                        try {
+                            await set(ref(db, `artifacts/${appId}/public/data/settings`), settingsObj);
+                        } catch (e) {
+                            console.warn("Gagal menyimpan settings ke Firebase Cloud:", e);
+                        }
+                    }
+                },
+
+                saveWaBotSettings() {
+                    this.saveSettingsToCloud();
+                    this.showToast('Pengaturan Bot WA API & AI tersimpan ke Cloud Firebase (Multi-device Active)!', 'success');
+                },
+
+                showToast(message, type = 'success') {
+                    this.toast = { show: true, message, type };
+                    setTimeout(() => { this.toast.show = false; }, 3500);
+                },
+
+                cleanPhone(phone) {
+                    if (!phone) return '';
+                    let cleaned = String(phone).replace(/\D/g, '');
+                    if (cleaned.startsWith('0')) cleaned = '62' + cleaned.substring(1);
+                    return cleaned;
+                },
+
+                generateWaMessageText(v, type = 'default') {
+                    let template = this.waTemplateText;
+                    if (type === '30days') template = this.waTemplate30Days;
+                    else if (type === '15days') template = this.waTemplate15Days;
+                    else if (type === 'km') template = this.waTemplateKm;
+
+                    const daysStr = v._daysRemaining !== null ? String(v._daysRemaining) : '-';
+
+                    return template
+                        .replace(/{nama_pengemudi}/g, v.driver || 'Sopir UNS')
+                        .replace(/{plat_nomor}/g, v.plate)
+                        .replace(/{model_kendaraan}/g, v.model)
+                        .replace(/{km_sekarang}/g, (v.currentKm || 0).toLocaleString('id-ID'))
+                        .replace(/{km_target_servis}/g, (v._nextServiceKm || 0).toLocaleString('id-ID'))
+                        .replace(/{tgl_servis}/g, v._nextServiceDateStr || '-')
+                        .replace(/{sisa_hari}/g, daysStr)
+                        .replace(/{sisa_km}/g, v._remainingKmStr || '-');
+                },
+
+                async checkAndDispatchAutoScheduleWAAlerts(manualTrigger = false) {
+                    if (!this.enableAuto30DaysNotif && !this.enableAuto15DaysNotif && !this.enableAutoKmNotif && !manualTrigger) return;
+
+                    const todayStr = new Date().toISOString().substring(0, 10);
+                    let sentCount = 0;
+
+                    const vehiclesList = this.processedVehicles || [];
+                    for (const v of vehiclesList) {
+                        if (!v || !v.driverPhone) continue;
+
+                        const days = v._daysRemaining;
+                        const key15 = `${v.plate}_15d_${todayStr}`;
+                        const key30 = `${v.plate}_30d_${todayStr}`;
+                        const keyKm = `${v.plate}_km_${todayStr}`;
+
+                        if (v._isKmWarning && this.enableAutoKmNotif) {
+                            if (!this.sentAutoAlertTracker[keyKm] || manualTrigger) {
+                                const msgKm = this.generateWaMessageText(v, 'km');
+                                const ok = await this.sendWaMessageToDriverWithText(v, msgKm, 'Auto WA Sisa KM');
+                                if (ok) {
+                                    this.sentAutoAlertTracker[keyKm] = true;
+                                    sentCount++;
+                                }
+                            }
+                        } else if (days !== null && days > 0 && days <= 15 && this.enableAuto15DaysNotif) {
+                            if (!this.sentAutoAlertTracker[key15] || manualTrigger) {
+                                const msg15 = this.generateWaMessageText(v, '15days');
+                                const ok = await this.sendWaMessageToDriverWithText(v, msg15, 'Auto WA H-15 Hari');
+                                if (ok) {
+                                    this.sentAutoAlertTracker[key15] = true;
+                                    sentCount++;
+                                }
+                            }
+                        } else if (days !== null && days > 15 && days <= 30 && this.enableAuto30DaysNotif) {
+                            if (!this.sentAutoAlertTracker[key30] || manualTrigger) {
+                                const msg30 = this.generateWaMessageText(v, '30days');
+                                const ok = await this.sendWaMessageToDriverWithText(v, msg30, 'Auto WA H-30 Hari');
+                                if (ok) {
+                                    this.sentAutoAlertTracker[key30] = true;
+                                    sentCount++;
+                                }
+                            }
+                        }
+                    }
+
+                    safeSetStorage('uns_sent_auto_alerts', this.sentAutoAlertTracker);
+
+                    if (manualTrigger) {
+                        if (sentCount > 0) {
+                            this.showToast(`Berhasil mengirimkan ${sentCount} peringatan jadwal WA ke pengemudi!`, 'success');
+                        } else {
+                            this.showToast('Tidak ada armada yang memerlukan notifikasi H-30/H-15/Sisa KM saat ini.', 'info');
+                        }
+                    }
+                },
+
+                async sendWaBotApiMessage(phone, message) {
+                    if (!this.waBotToken || !this.waBotApiUrl) return false;
+                    try {
+                        const response = await fetch(this.waBotApiUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': this.waBotToken,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                target: phone,
+                                message: message
+                            })
+                        });
+                        return response.ok;
+                    } catch (e) {
+                        console.warn("Gagal mengirim WA via Bot API Gateway:", e);
+                        return false;
+                    }
+                },
+
+                async sendWaMessageToDriverWithText(car, messageText, customStatusLabel = 'Bot API Success') {
+                    if (!car || !car.driverPhone) return false;
+                    const phone = this.cleanPhone(car.driverPhone);
+
+                    let statusMsg = customStatusLabel;
+                    let sentViaApi = false;
+
+                    if (this.waBotToken) {
+                        sentViaApi = await this.sendWaBotApiMessage(phone, messageText);
+                        if (!sentViaApi) {
+                            statusMsg = 'Bot API Failed';
+                        }
+                    } else {
+                        statusMsg = 'WA Direct Link';
+                    }
+
+                    const logEntry = {
+                        id: 'log_wa_' + Date.now(),
+                        timestamp: new Date().toLocaleString('id-ID'),
+                        driverName: car.driver || 'Sopir UNS',
+                        driverPhone: phone,
+                        plate: car.plate,
+                        messageSnippet: messageText.substring(0, 95) + '...',
+                        status: sentViaApi ? customStatusLabel : statusMsg
+                    };
+
+                    this.waHistoryLogs.unshift(logEntry);
+                    safeSetStorage('uns_wa_history_logs', this.waHistoryLogs);
+                    return sentViaApi;
+                },
+
+                async sendWaMessageToDriver(car) {
+                    if (!car.driverPhone) {
+                        this.showToast(`Nomor WhatsApp untuk sopir ${car.driver || car.plate} belum diisi!`, 'error');
+                        return;
+                    }
+
+                    const phone = this.cleanPhone(car.driverPhone);
+                    let msgType = 'default';
+                    if (car._isKmWarning) msgType = 'km';
+                    else if (car._daysRemaining !== null && car._daysRemaining <= 15) msgType = '15days';
+                    else if (car._daysRemaining !== null && car._daysRemaining <= 30) msgType = '30days';
+
+                    const message = this.generateWaMessageText(car, msgType);
+                    let sentViaApi = false;
+
+                    if (this.waBotToken) {
+                        this.showToast(`Mengirim pesan WhatsApp Bot ke ${car.driver}...`, 'info');
+                        sentViaApi = await this.sendWaBotApiMessage(phone, message);
+                    }
+
+                    if (!sentViaApi) {
+                        const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+                        window.open(waUrl, '_blank');
+                    }
+
+                    const logEntry = {
+                        id: 'log_wa_' + Date.now(),
+                        timestamp: new Date().toLocaleString('id-ID'),
+                        driverName: car.driver || 'Sopir UNS',
+                        driverPhone: phone,
+                        plate: car.plate,
+                        messageSnippet: message.substring(0, 90) + '...',
+                        status: sentViaApi ? 'Bot API Success' : 'Terkirim via WA.me'
+                    };
+
+                    this.waHistoryLogs.unshift(logEntry);
+                    safeSetStorage('uns_wa_history_logs', this.waHistoryLogs);
+                },
+
+                async saveUpdateKm() {
+                    const car = (this.vehicles || []).find(v => v && (v.id === this.updateKmForm.vehicleId));
+                    if (car) {
+                        car.currentKm = Number(this.updateKmForm.newKm);
+                        if (this.updateKmForm.resetService) {
+                            car.lastServiceKm = car.currentKm;
+                            car.lastServiceDate = new Date().toISOString().substring(0, 10);
+                            car.isUnderService = false;
+                        }
+                        safeSetStorage('uns_vehicles', this.vehicles);
+                        this.syncVehicleToCloud(car);
+
+                        this.showToast(`Odometer ${car.plate} diperbarui ke ${car.currentKm.toLocaleString('id-ID')} KM`, 'success');
+                        this.activeUpdateKmModal = false;
+                    }
+                },
+
+                async saveInService() {
+                    const f = this.inServiceForm;
+                    if (!f.vehicleId || !f.workshop || f.km === '' || !f.date || !f.notes) {
+                        this.showToast('Harap lengkapi semua keterangan pengajuan servis!', 'error');
+                        return;
+                    }
+                    const car = (this.vehicles || []).find(v => v && (v.id === f.vehicleId || v.plate === f.vehicleId));
+                    if (car) {
+                        car.isUnderService = true;
+                        car.targetWorkshop = f.workshop;
+                        car.inServiceDate = f.date;
+                        car.inServiceNotes = f.notes;
+                        if (Number(f.km) > (Number(car.currentKm) || 0)) car.currentKm = Number(f.km);
+                        safeSetStorage('uns_vehicles', this.vehicles);
+                        this.syncVehicleToCloud(car);
+
+                        this.showToast(`Pengajuan servis ${car.plate} berhasil dikirim!`, 'success');
+                        this.activeInServiceModal = false;
+                    }
+                },
+
+                async syncVehicleToCloud(car) {
+                    if (!db || !car || !car.id) return;
+                    try {
+                        await set(ref(db, `artifacts/${appId}/public/data/vehicles/${car.id}`), car);
+                    } catch (e) {
+                        console.warn("Error syncing vehicle:", e);
+                    }
+                },
+
+                parseLocalDate(dateStr) {
+                    if (!dateStr) return null;
+                    const s = String(dateStr).trim();
+                    if (s.length === 10 && s[4] === '-') {
+                        return new Date(Number(s.substring(0, 4)), Number(s.substring(5, 7)) - 1, Number(s.substring(8, 10)));
+                    }
+                    return new Date(s);
+                },
+
+                loadSampleData() {
+                    this.vehicles = [
+                        { id: 'AD 1001 ZA', plate: 'AD 1001 ZA', model: 'Toyota Innova Zenix 2.0 HV', driver: 'Pak Bambang', driverPhone: '081225566778', category: 'Pimpinan', currentKm: 18200, lastServiceKm: 12000, lastServiceDate: '2026-05-10', isUnderService: false },
+                        { id: 'AD 7002 GA', plate: 'AD 7002 GA', model: 'Toyota HiAce Commuter 2.5', driver: 'Pak Joko', driverPhone: '081390112233', category: 'Operasional', currentKm: 82200, lastServiceKm: 76000, lastServiceDate: '2025-11-15', isUnderService: false }
+                    ];
+                    safeSetStorage('uns_vehicles', this.vehicles);
+                },
+
+                openCloudSetupModal() { this.activeCloudModal = true; },
+                openMasterDataModal() { this.activeMasterDataModal = true; },
+                openUpdateKmModal(car) {
+                    const targetCar = car || (this.vehicles[0] || null);
+                    if (targetCar) {
+                        this.updateKmForm = { vehicleId: targetCar.id, currentKm: targetCar.currentKm, newKm: targetCar.currentKm, resetService: false };
+                    }
+                    this.activeUpdateKmModal = true;
+                },
+                openInServiceModal(car) {
+                    const targetCar = car || (this.vehicles[0] || null);
+                    if (targetCar) {
+                        this.inServiceForm = { vehicleId: targetCar.id, workshop: 'Nasmoco', date: new Date().toISOString().substring(0, 10), km: targetCar.currentKm, notes: '' };
+                    }
+                    this.activeInServiceModal = true;
+                },
+                openVehicleDrawer(car) { this.selectedDrawerVehicle = car; this.activeVehicleDrawer = true; },
+                
+                async loginAdmin() {
+                    try {
+                        await signInWithEmailAndPassword(auth, this.adminEmailInput, this.adminPasswordInput);
+                        this.isAdmin = true;
+                        this.activeAdminModal = false;
+                        this.showToast('Login Admin berhasil!', 'success');
+                    } catch (e) {
+                        this.showToast('Login gagal: ' + e.message, 'error');
+                    }
+                },
+
+                async logoutAdmin() {
+                    try {
+                        await signOut(auth);
+                        this.isAdmin = false;
+                        this.showToast('Admin logged out', 'info');
+                    } catch (e) {
+                        this.showToast('Error logout', 'error');
+                    }
+                }
+            }
+        });
+
+        vueApp.mount('#app');
+    </script>
+</body>
+</html>
